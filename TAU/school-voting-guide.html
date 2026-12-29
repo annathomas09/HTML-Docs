@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Complete School Voting Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --accent: #c8392b;
+    --gold: #d4a017;
+    --muted: #7a7068;
+    --rule: #d6cfc3;
+    --card-bg: #faf7f2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* MASTHEAD */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.02) 60px,
+      rgba(255,255,255,0.02) 61px
+    );
+  }
+  .header-rule {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1rem auto;
+    max-width: 400px;
+  }
+  .vol-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  header h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+  header p {
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.65);
+    max-width: 500px;
+    margin: 1rem auto 0;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* NAV / TOC */
+  .toc {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.25rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    justify-content: center;
+  }
+  .toc a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .toc a:hover { opacity: 1; }
+
+  /* LAYOUT */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* SECTION DIVIDER */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 4rem 0 2rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+  }
+  .section-line { flex: 1; height: 1px; background: var(--rule); }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* CARDS */
+  .cards { display: grid; gap: 1.5rem; }
+  .cards.two-col { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 1.75rem;
+    position: relative;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .card:hover {
+    box-shadow: 4px 4px 0 var(--accent);
+    transform: translate(-2px, -2px);
+  }
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.25;
+  }
+  .card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #3a3630;
+    margin-bottom: 0.6rem;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* HOW-TO BOX */
+  .howto {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 2px;
+    padding: 1.5rem 1.75rem;
+    margin-top: 1rem;
+  }
+  .howto-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+  }
+  .howto ol {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .howto li {
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: rgba(245,240,232,0.85);
+  }
+  .howto li strong {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* PILL BADGE */
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    margin-right: 0.3rem;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+  }
+  .badge-method { background: #e8f4ec; color: #2d6a4f; border: 1px solid #b7d9c4; }
+  .badge-who   { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+  .badge-freq  { background: #fef9ec; color: #92400e; border: 1px solid #fde68a; }
+
+  /* INTRO PARAGRAPH */
+  .intro {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 680px;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--gold);
+    padding-left: 1.25rem;
+  }
+
+  /* GENERAL PRINCIPLES */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .principle {
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    padding: 1.25rem;
+    background: var(--card-bg);
+    border-radius: 2px;
+  }
+  .principle h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .principle p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.45);
+    text-align: center;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+  }
+  footer span { color: var(--gold); }
+
+  /* SCROLL */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="vol-line">The Definitive Reference · Schools & Democratic Process</div>
+  <div class="header-rule"></div>
+  <h1>Every Way a School<br>Can <em>Vote</em></h1>
+  <div class="header-rule"></div>
+  <p>A comprehensive guide to every topic a school community may vote on, and exactly how each vote should be conducted — from process to participants to method.</p>
+</header>
+
+<nav class="toc">
+  <a href="#student-govt">Student Govt</a>
+  <a href="#academic">Academic</a>
+  <a href="#social">Social & Cultural</a>
+  <a href="#sports">Sports & Teams</a>
+  <a href="#policy">Policy & Rules</a>
+  <a href="#staff">Staff & Faculty</a>
+  <a href="#budget">Budget & Finance</a>
+  <a href="#facilities">Facilities</a>
+  <a href="#wellbeing">Wellbeing</a>
+  <a href="#community">Community</a>
+  <a href="#governance">Governance</a>
+  <a href="#principles">Universal Principles</a>
+</nav>
+
+<main>
+
+  <p class="intro">Democratic participation in schools builds civic literacy, strengthens community ownership, and produces more legitimate outcomes. Below is every identifiable category of school voting — each with a detailed recommended procedure.</p>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 1. STUDENT GOVERNMENT -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="student-govt">
+    <span class="section-num">01 ——</span>
+    <h2>Student Government</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Election Type</div>
+      <h3>Student Body President / Vice-President</h3>
+      <p>The highest student leadership roles. Candidates campaign openly; voting is schoolwide. These elections mirror real democratic elections most closely.</p>
+      <span class="badge badge-who">All Students</span>
+      <span class="badge badge-method">Secret Ballot</span>
+      <span class="badge badge-freq">Annual</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Nomination Period:</strong> Open nominations 3–4 weeks prior; candidates submit a petition signed by a set number of peers (e.g., 50 signatures) plus a short platform statement.</li>
+          <li><strong>Eligibility Check:</strong> Verify GPA floor, no active disciplinary action, and enrollment status.</li>
+          <li><strong>Campaign Window:</strong> Allow 1–2 weeks of campaigning via posters, assemblies, and social media under a fair-use policy.</li>
+          <li><strong>Debate / Forum:</strong> Host at least one candidate forum moderated by a neutral staff member or student journalist.</li>
+          <li><strong>Voting Day:</strong> Use a secure digital platform (e.g., ElectionBuddy, Simply Voting) or paper ballots administered in homerooms. Each student votes once via student ID verification.</li>
+          <li><strong>Count & Audit:</strong> Ballots counted by a committee including at least one non-candidate student, one staff sponsor, and one administrator. Results logged.</li>
+          <li><strong>Runoff Rule:</strong> If no candidate exceeds 50%, hold a runoff between top two within 1 week.</li>
+          <li><strong>Announcement:</strong> Results announced within 24 hours. All candidates notified privately first.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Election Type</div>
+      <h3>Class Representatives (Grade-Level)</h3>
+      <p>Each grade elects representatives who sit on student council and advocate for their cohort's needs.</p>
+      <span class="badge badge-who">Grade-Level Students</span>
+      <span class="badge badge-method">Secret Ballot</span>
+      <span class="badge badge-freq">Annual / Semester</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Seat Allocation:</strong> Determine seats proportionally (e.g., 2 per 100 students per grade).</li>
+          <li><strong>Self-Nomination:</strong> Students nominate themselves or are nominated by peers; brief written statement required.</li>
+          <li><strong>Homeroom Vote:</strong> Voting conducted within each grade's homeroom or advisory period using paper slips or a grade-restricted digital form.</li>
+          <li><strong>Plurality Win:</strong> Top vote-getters (matching seat count) win. Ties broken by a revote among tied candidates only.</li>
+          <li><strong>Transition Meeting:</strong> Outgoing reps brief new reps within one week of results.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Election Type</div>
+      <h3>Club / Committee Officers</h3>
+      <p>Each school club elects a president, secretary, treasurer, etc. These are internal club elections with a smaller electorate.</p>
+      <span class="badge badge-who">Club Members</span>
+      <span class="badge badge-method">Show of Hands or Secret Ballot</span>
+      <span class="badge badge-freq">Annual</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Call to Order:</strong> Club advisor or outgoing president convenes an officer election meeting, quorum required (e.g., 50% of active members present).</li>
+          <li><strong>Nominations from the Floor:</strong> Any member may nominate; nominee must accept.</li>
+          <li><strong>Brief Speeches:</strong> Each candidate speaks for 1–2 minutes.</li>
+          <li><strong>Ballot:</strong> For small groups (&lt;15), show of hands is acceptable. For larger groups, written secret ballot. Advisor counts aloud.</li>
+          <li><strong>Record:</strong> Results logged in club minutes and filed with student government coordinator.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Decision Vote</div>
+      <h3>Student Council Resolutions & Motions</h3>
+      <p>Student council votes on motions — proposals for new initiatives, petitions to administration, event approvals, or policy recommendations.</p>
+      <span class="badge badge-who">Council Members</span>
+      <span class="badge badge-method">Roll Call or Voice Vote</span>
+      <span class="badge badge-freq">Every Meeting</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Follow Robert's Rules of Order (simplified):</strong> Member makes a motion → another member seconds → discussion opens → chair calls vote.</li>
+          <li><strong>Voice Vote:</strong> Chair says "All in favor, say aye / opposed, say nay." Used for routine motions.</li>
+          <li><strong>Roll Call Vote:</strong> Each member's vote recorded by name. Required for motions with external impact or controversy.</li>
+          <li><strong>Quorum:</strong> At least majority of council must be present for any binding vote.</li>
+          <li><strong>Simple Majority:</strong> Standard pass threshold; supermajority (2/3) for constitutional amendments or large budget items.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 2. ACADEMIC -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="academic">
+    <span class="section-num">02 ——</span>
+    <h2>Academic Decisions</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Student Choice</div>
+      <h3>Elective Course Selection / Priority</h3>
+      <p>When limited elective slots exist, schools may survey or vote on which electives to offer, or students within a class vote on an elective topic to pursue in depth.</p>
+      <span class="badge badge-who">Students</span>
+      <span class="badge badge-method">Ranked Choice Survey</span>
+      <span class="badge badge-freq">Per Term</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Present Options:</strong> Distribute a ranked-choice survey listing all viable electives with brief descriptions.</li>
+          <li><strong>Rank 1–5:</strong> Students rank their top 5 preferences. Tabulate using instant-runoff voting to find the most broadly preferred courses.</li>
+          <li><strong>Minimum Enrollment Check:</strong> Courses that don't reach a minimum (e.g., 15 students as first choice) are not offered regardless of ranking.</li>
+          <li><strong>Publish Results:</strong> Share the aggregated demand data with students and parents so scheduling is transparent.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Faculty / Departmental</div>
+      <h3>Textbook & Curriculum Adoption</h3>
+      <p>Departments vote on which textbook series or curriculum framework to adopt for a subject area, often after a review period.</p>
+      <span class="badge badge-who">Department Faculty</span>
+      <span class="badge badge-method">Deliberative Vote</span>
+      <span class="badge badge-freq">Every 3–7 Years</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Review Committee:</strong> Form a cross-grade committee; obtain pilot materials from 2–4 publishers.</li>
+          <li><strong>Pilot Period:</strong> Teachers trial materials for one unit; students complete satisfaction surveys.</li>
+          <li><strong>Scoring Rubric:</strong> Committee scores each option on alignment, accessibility, cost, and engagement.</li>
+          <li><strong>Department Vote:</strong> Each teacher casts one vote; simple majority decides. Head of department breaks ties.</li>
+          <li><strong>Administrative Approval:</strong> Final decision ratified by principal or curriculum director.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Student-Led</div>
+      <h3>Class Project Topics / Themes</h3>
+      <p>Within a classroom, students vote on research topics, project themes, book choices, or debate subjects.</p>
+      <span class="badge badge-who">Class Students</span>
+      <span class="badge badge-method">Show of Hands / Dot Vote</span>
+      <span class="badge badge-freq">As Needed</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Brainstorm Phase:</strong> Teacher invites suggestions; writes all viable options on the board (max 6–8).</li>
+          <li><strong>Dot Vote:</strong> Each student gets 3 sticky dots (or digital equivalent) and places them on preferred options — they can stack dots on one option.</li>
+          <li><strong>Tally:</strong> Teacher counts dots publicly; highest score wins. Teacher reserves veto for curricular alignment.</li>
+          <li><strong>Note:</strong> For book choices, allow student-led mini-pitches before voting to improve informed decision-making.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Academic Integrity</div>
+      <h3>Academic Honour Council Verdicts</h3>
+      <p>Where peer panels exist, students vote on whether academic misconduct occurred and recommend consequences.</p>
+      <span class="badge badge-who">Panel Members</span>
+      <span class="badge badge-method">Confidential Ballot</span>
+      <span class="badge badge-freq">Case by Case</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Panel Composition:</strong> 3–5 trained student panelists + 1 faculty advisor who does not vote.</li>
+          <li><strong>Due Process:</strong> Accused student presents their account; witnesses may be called; evidence reviewed.</li>
+          <li><strong>Closed Deliberation:</strong> Panel deliberates privately; advisor may answer procedural questions only.</li>
+          <li><strong>Written Secret Ballot:</strong> Each panelist writes "Responsible" or "Not Responsible." Majority decides.</li>
+          <li><strong>Recommendation:</strong> If responsible, panel recommends one of a tiered set of pre-approved consequences to the dean. Final authority always rests with administration.</li>
+          <li><strong>All records sealed</strong> and accessible only to relevant administrators.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 3. SOCIAL & CULTURAL -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="social">
+    <span class="section-num">03 ——</span>
+    <h2>Social & Cultural Events</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Tradition</div>
+      <h3>Prom / Formal Court (King, Queen, Royalty)</h3>
+      <p>Students vote for prom court titles — among the most emotionally significant and visible school elections.</p>
+      <span class="badge badge-who">Eligible Students</span>
+      <span class="badge badge-method">Secret Ballot (Digital)</span>
+      <span class="badge badge-freq">Annual</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Inclusive Ballot Design:</strong> Consider gender-neutral titles (e.g., "Prom Royalty") and allow all students to run regardless of gender identity.</li>
+          <li><strong>Nomination Round:</strong> Students nominate peers in a first round; top nominees (e.g., top 5 by nominations) advance to final ballot.</li>
+          <li><strong>Final Vote:</strong> All grade-eligible students vote via secure, single-use digital link tied to student ID.</li>
+          <li><strong>Strict Confidentiality:</strong> Only two administrators know results until the announcement at prom.</li>
+          <li><strong>Anti-Bullying Safeguard:</strong> Monitor nomination process for targeted malicious nominations; remove and address with counselor.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Event Planning</div>
+      <h3>School Dance Theme / Prom Theme</h3>
+      <p>Students vote on the thematic direction of a school dance, prom, or formal, guiding decorations, music genre, and venue style.</p>
+      <span class="badge badge-who">All Students or Grade</span>
+      <span class="badge badge-method">Online Poll</span>
+      <span class="badge badge-freq">Per Event</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Committee Curates Options:</strong> Dance committee proposes 3–5 realistic, budget-feasible themes.</li>
+          <li><strong>Open Poll:</strong> Run a 3–5 day Google Form or similar poll, one vote per student account.</li>
+          <li><strong>Majority Wins:</strong> Plurality result accepted. If votes are very close (&lt;5% margin), committee may present final two to a revote.</li>
+          <li><strong>Transparency:</strong> Publish final vote counts (not individual votes) on the student notice board.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Recognition</div>
+      <h3>Superlatives / Senior Awards ("Most Likely To…")</h3>
+      <p>Peer-voted superlatives for yearbook. Requires careful design to prevent exclusion or harm.</p>
+      <span class="badge badge-who">Senior Class</span>
+      <span class="badge badge-method">Anonymous Online Form</span>
+      <span class="badge badge-freq">Annual (End of Year)</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Category Review:</strong> Staff and student representatives review and approve categories annually — remove any that could be used to demean.</li>
+          <li><strong>Nominate Then Vote:</strong> First round: open write-in nominations. Top 3–5 per category advance. Second round: vote for one per category.</li>
+          <li><strong>Consent Check:</strong> Before publishing, inform winners and give each the right to opt out of appearing in the yearbook for that category.</li>
+          <li><strong>No Negative Categories:</strong> Categories must be celebratory, never demeaning or appearance-based.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Cultural</div>
+      <h3>Cultural Heritage Month / Event Programming</h3>
+      <p>Students or cultural clubs vote on how to structure heritage month events, guest speakers, food, or performances.</p>
+      <span class="badge badge-who">Club Members or All Students</span>
+      <span class="badge badge-method">Consensus / Preference Vote</span>
+      <span class="badge badge-freq">Per Cultural Event</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Community Input First:</strong> Run an open suggestion period before forming a vote — ideas from the affected community should lead.</li>
+          <li><strong>Priority Matrix:</strong> List proposed events. Members rank each on a scale of 1–5 for enthusiasm and feasibility.</li>
+          <li><strong>Tabulate:</strong> Events with highest combined enthusiasm + feasibility scores are selected, up to the available schedule.</li>
+          <li><strong>Advisor Oversight:</strong> Cultural advisor ensures representation is authentic and not tokenistic.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Naming</div>
+      <h3>School Mascot, Colors, or Name Change</h3>
+      <p>Major identity decisions that affect the entire school community — often triggered by inclusivity reviews or rebranding efforts.</p>
+      <span class="badge badge-who">Students + Staff + Community</span>
+      <span class="badge badge-method">Multi-Round Referendum</span>
+      <span class="badge badge-freq">Rare / As Needed</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Community Consultation:</strong> Hold open forums over several weeks. Collect written submissions. Involve alumni and local community stakeholders.</li>
+          <li><strong>Design Committee:</strong> A committee narrows submissions to 3–5 viable candidates, providing rationale for each.</li>
+          <li><strong>Schoolwide Referendum:</strong> All students, staff, and parents may cast one vote. Separate tallies kept for each group; results reported transparently by group.</li>
+          <li><strong>Supermajority Threshold:</strong> Require 60%+ to enact a change (this is a major identity decision).</li>
+          <li><strong>Board Ratification:</strong> School board must formally approve identity changes before implementation.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Arts & Media</div>
+      <h3>School Play / Musical Selection</h3>
+      <p>Drama department or student body votes on which production to stage each semester or year.</p>
+      <span class="badge badge-who">Drama Students or All Students</span>
+      <span class="badge badge-method">Ranked Choice</span>
+      <span class="badge badge-freq">Per Production Cycle</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Director Proposes:</strong> Drama director pre-screens titles for rights availability, cast size, and content appropriateness; presents 4–6 finalists.</li>
+          <li><strong>Student Vote (Drama Members):</strong> Use ranked-choice voting — students rank all options. Instant-runoff tabulation determines winner.</li>
+          <li><strong>Director Override Clause:</strong> Director may veto top choice for documented logistical reasons (e.g., licensing unavailable), in which case second choice advances.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 4. SPORTS & TEAMS -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="sports">
+    <span class="section-num">04 ——</span>
+    <h2>Sports & Teams</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Team Leadership</div>
+      <h3>Team Captain Election</h3>
+      <p>Athletes elect a captain to represent the team, liaise with coaching staff, and model team culture. One of the most trust-intensive peer votes.</p>
+      <span class="badge badge-who">Team Members</span>
+      <span class="badge badge-method">Secret Ballot</span>
+      <span class="badge badge-freq">Per Season</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Coach Eligibility Screen:</strong> Coach pre-approves eligible candidates based on attitude, performance, and tenure criteria.</li>
+          <li><strong>Peer Nomination:</strong> Team members nominate eligible peers (self-nominations allowed).</li>
+          <li><strong>Private Ballot:</strong> Each player writes one name on a slip of paper, folded and submitted. Coach + one neutral staff member count.</li>
+          <li><strong>Weighted Input:</strong> Some schools split votes 50% peer / 50% coaching staff to balance popularity with performance.</li>
+          <li><strong>Announce & Affirm:</strong> Coach publicly announces captain and affirms the team's choice.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Awards</div>
+      <h3>MVP / Most Improved / Team Awards</h3>
+      <p>End-of-season peer or coach voted awards that recognize athletic achievement or growth.</p>
+      <span class="badge badge-who">Team Members + Coaches</span>
+      <span class="badge badge-method">Confidential Ballot</span>
+      <span class="badge badge-freq">End of Season</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Separate Ballots:</strong> Players and coaches vote separately; results can be published separately or blended 50/50.</li>
+          <li><strong>One Vote Per Category:</strong> Each voter writes one name per award category; no self-nomination for peer-voted awards.</li>
+          <li><strong>Majority/Plurality:</strong> Highest vote count wins. Ties honored jointly (two co-MVPs).</li>
+          <li><strong>Presented at Banquet:</strong> Announce at end-of-season banquet for maximum positive impact.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Team Decision</div>
+      <h3>Team Rules, Curfews & Culture Agreements</h3>
+      <p>Teams co-create a team charter — rules they commit to as a group. Voting builds buy-in over top-down mandates.</p>
+      <span class="badge badge-who">Team Members</span>
+      <span class="badge badge-method">Consensus / Majority</span>
+      <span class="badge badge-freq">Start of Season</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Facilitated Discussion:</strong> Coach facilitates (not dictates) a session where players draft proposed norms on cards.</li>
+          <li><strong>Cluster Themes:</strong> Group similar ideas; team discusses and refines to 8–12 charter items.</li>
+          <li><strong>Consensus Check:</strong> Fist-to-five voting — each player holds up 0 (block) to 5 (strongly agree) fingers per item. Items with no 0s or 1s pass. Items with 0s or 1s are discussed further.</li>
+          <li><strong>Sign the Charter:</strong> Every player physically signs the charter — symbolic commitment amplifies accountability.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Fan / Spirit</div>
+      <h3>Spirit Week Themes / Cheer Routines</h3>
+      <p>Student body or cheerleading/spirit squad votes on spirit week costume day themes or which routines to perform at assemblies.</p>
+      <span class="badge badge-who">All Students or Squad</span>
+      <span class="badge badge-method">Open Poll</span>
+      <span class="badge badge-freq">Per Event</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Spirit Committee Proposes:</strong> 4–6 themed day options (e.g., Neon Day, Twin Day, Decade Day).</li>
+          <li><strong>1-week Poll:</strong> Posted digitally on school social channels and via email; one vote per student account.</li>
+          <li><strong>Plurality Wins:</strong> Top vote-getters for each day are selected. Publish results with vote counts for transparency.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 5. POLICY & RULES -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="policy">
+    <span class="section-num">05 ——</span>
+    <h2>Policy & Rules</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Student Input</div>
+      <h3>Dress Code / Uniform Policy Changes</h3>
+      <p>Schools may consult students before changing or implementing uniform/dress code policies. Though final authority rests with the board, student voice improves acceptance.</p>
+      <span class="badge badge-who">All Students + Parents</span>
+      <span class="badge badge-method">Referendum / Survey</span>
+      <span class="badge badge-freq">As Needed</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Present Policy Options:</strong> Draft 2–3 concrete policy options with pros, cons, and cost implications clearly explained.</li>
+          <li><strong>Dual Surveys:</strong> Run separate surveys for students and parents; results kept separate and both reported to the board.</li>
+          <li><strong>Advisory Status:</strong> Make explicitly clear that this is advisory — school board makes final decision — to avoid setting false expectations.</li>
+          <li><strong>Feedback Summary:</strong> Publish a summary of themes from written comments alongside vote tallies.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Student Input</div>
+      <h3>Phone / Technology Policy</h3>
+      <p>Students may be consulted on proposed changes to phone policies — full ban, lunchtime access, pouch systems, etc.</p>
+      <span class="badge badge-who">All Students</span>
+      <span class="badge badge-method">Survey + Town Hall</span>
+      <span class="badge badge-freq">As Needed</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Town Hall First:</strong> Host an open forum where students can hear rationale and ask questions before voting, improving informed input.</li>
+          <li><strong>Anonymous Survey:</strong> Multi-choice plus open-text survey. Ask about both preferences and reasons.</li>
+          <li><strong>Report to Administration:</strong> Student council president presents aggregated findings to principal with student council endorsement.</li>
+          <li><strong>Administration Responds Publicly:</strong> Whatever the decision, administration explains whether and how student input influenced it.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Faculty</div>
+      <h3>Faculty Senate / Union Motions</h3>
+      <p>Formal votes within a teacher's union or faculty senate on collective positions, working condition proposals, or school governance matters.</p>
+      <span class="badge badge-who">Faculty Members</span>
+      <span class="badge badge-method">Formal Parliamentary</span>
+      <span class="badge badge-freq">Per Meeting / Issue</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Parliamentary Procedure:</strong> Follow Robert's Rules of Order fully. Motion, second, debate, amendment process, call to vote.</li>
+          <li><strong>Quorum Required:</strong> Minimum attendance threshold (often 50% of members) before any vote is binding.</li>
+          <li><strong>Roll Call for Binding Votes:</strong> Each member's vote on major motions is recorded by name.</li>
+          <li><strong>Secret Ballot Option:</strong> Any member may call for a secret ballot on any motion; motion to use secret ballot must itself pass by majority.</li>
+          <li><strong>Minutes:</strong> Full vote tallies and all motions recorded in official minutes, distributed within 48 hours.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Behavioral</div>
+      <h3>Restorative Justice / Peer Mediation Panel</h3>
+      <p>Trained student mediators may vote on whether a restorative plan is complete and whether to recommend reintegration of a peer following a disciplinary process.</p>
+      <span class="badge badge-who">Trained Student Panel</span>
+      <span class="badge badge-method">Consensus / Confidential</span>
+      <span class="badge badge-freq">Case by Case</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Panel of 3:</strong> Two trained student mediators + one adult facilitator (non-voting).</li>
+          <li><strong>All Parties Present Their Views:</strong> Harmed party, responsible party, and witnesses (optional) each have structured speaking time.</li>
+          <li><strong>Agreement Drafted:</strong> Panel facilitates — not dictates — a written agreement of repair actions.</li>
+          <li><strong>Consensus Required:</strong> All parties, including responsible student, must agree to the plan. Mediators vote on whether the plan is fair and sufficient. Majority needed.</li>
+          <li><strong>Adult Approval:</strong> Counselor or dean reviews and formally approves the plan before it is enacted.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 6. STAFF & FACULTY -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="staff">
+    <span class="section-num">06 ——</span>
+    <h2>Staff & Faculty Elections</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Internal Election</div>
+      <h3>Department Chair / Head of Year</h3>
+      <p>Faculty members in a department elect their department chair, who leads curriculum, represents the department in leadership meetings, and manages departmental budgets.</p>
+      <span class="badge badge-who">Department Faculty</span>
+      <span class="badge badge-method">Secret Ballot</span>
+      <span class="badge badge-freq">Every 2–3 Years</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Nomination:</strong> Voluntary nominations; candidate must have minimum seniority (e.g., 3 years in department).</li>
+          <li><strong>Candidate Statements:</strong> Brief written vision statement circulated to department members 1 week prior.</li>
+          <li><strong>Secret Ballot:</strong> HR or principal's office administers printed ballots at a department meeting; sealed and counted by principal + HR rep.</li>
+          <li><strong>Administrative Confirmation:</strong> Principal ratifies the elected choice (rare to override unless there is a documented conflict of interest).</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Hiring</div>
+      <h3>Hiring Committee Decisions</h3>
+      <p>When schools use committee-based hiring (common for department heads, principals, or special programs), a vote determines finalist ranking or recommendation.</p>
+      <span class="badge badge-who">Hiring Committee</span>
+      <span class="badge badge-method">Scored Rubric + Deliberative Vote</span>
+      <span class="badge badge-freq">Per Vacancy</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Standardized Rubric:</strong> All candidates scored independently on the same rubric (qualifications, interview performance, alignment to school values) before deliberation.</li>
+          <li><strong>Score Reveal:</strong> Individual scores shared; committee discusses discrepancies before any vote.</li>
+          <li><strong>Consensus First:</strong> Chair seeks consensus. If none, formal vote by majority of committee members.</li>
+          <li><strong>Recommendation, Not Decision:</strong> Committee recommends; superintendent or board makes final hire.</li>
+          <li><strong>Confidentiality:</strong> All deliberations strictly confidential. No vote details disclosed to candidates.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Recognition</div>
+      <h3>Teacher of the Year / Staff Awards</h3>
+      <p>Peer-nominated, peer or student-voted recognition for exceptional teaching or service.</p>
+      <span class="badge badge-who">Students + Faculty (Varies)</span>
+      <span class="badge badge-method">Anonymous Nomination + Ballot</span>
+      <span class="badge badge-freq">Annual</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Open Nomination:</strong> Any student or faculty member may nominate a teacher; nominations include a short written reason.</li>
+          <li><strong>Shortlist:</strong> A small panel (principal + student council reps) creates a shortlist of 3–5 nominees based on nomination quality and frequency.</li>
+          <li><strong>Schoolwide Vote:</strong> All students vote for one nominee via digital form; all faculty vote separately. Results combined 50/50 or as the school defines.</li>
+          <li><strong>Announce with Ceremony:</strong> Present at a high-visibility event (e.g., school assembly or awards evening).</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 7. BUDGET & FINANCE -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="budget">
+    <span class="section-num">07 ——</span>
+    <h2>Budget & Finance</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Student Funds</div>
+      <h3>Student Activity / Council Budget Allocation</h3>
+      <p>Student council votes on how to allocate their activity fee budget across clubs, events, and initiatives.</p>
+      <span class="badge badge-who">Student Council</span>
+      <span class="badge badge-method">Deliberative Roll Call</span>
+      <span class="badge badge-freq">Annual + Per Request</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Budget Proposals:</strong> Each club or initiative submits a budget request with itemized justification.</li>
+          <li><strong>Finance Committee Review:</strong> 3–5 council members review all requests, flag concerns, present summary to full council.</li>
+          <li><strong>Discussion + Amendment:</strong> Council debates allocations; members may propose amendments to amounts.</li>
+          <li><strong>Line-Item Vote:</strong> Vote on each line item separately; roll call recorded. Simple majority needed per item.</li>
+          <li><strong>Faculty Advisor Signature:</strong> Final budget requires faculty advisor and principal countersignature before funds are accessible.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Participatory</div>
+      <h3>Participatory Budgeting (Student-Led)</h3>
+      <p>A growing practice where a real portion of school improvement funds is voted on directly by students — they propose and decide on projects.</p>
+      <span class="badge badge-who">All Students</span>
+      <span class="badge badge-method">Open Project Voting</span>
+      <span class="badge badge-freq">Annual</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Idea Phase:</strong> Students submit project ideas (new lounge furniture, outdoor mural, garden, etc.). Open for 2 weeks.</li>
+          <li><strong>Feasibility Filter:</strong> Facilities and administration confirm which projects are physically and legally feasible within budget.</li>
+          <li><strong>Project Fair:</strong> Qualifying projects are displayed at a "budget fair" — project proposers present their idea to peers.</li>
+          <li><strong>Allocation Vote:</strong> Each student distributes a set number of "points" (e.g., 10) across projects they support. Projects are funded in order of points received until the budget runs out.</li>
+          <li><strong>Public Results:</strong> Vote results published on school website with total allocated to each project.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Fundraising</div>
+      <h3>Fundraiser Selection</h3>
+      <p>Classes, clubs, or PTAs vote on which fundraising activities to pursue — bake sales, fun runs, product sales, galas, etc.</p>
+      <span class="badge badge-who">Club/Class Members or PTA</span>
+      <span class="badge badge-method">Show of Hands or Survey</span>
+      <span class="badge badge-freq">Per Campaign</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Research First:</strong> Present each option with projected revenue, effort, and timeline before voting.</li>
+          <li><strong>Weighted Vote:</strong> Weight votes by commitment level — "Would you actively volunteer for this?" rather than just "Do you like this idea?"</li>
+          <li><strong>Plurality Wins</strong> among options that have at least 30% of voters willing to volunteer. Options with low volunteer commitment are eliminated even if popular.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 8. FACILITIES -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="facilities">
+    <span class="section-num">08 ——</span>
+    <h2>Facilities & Environment</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Space Design</div>
+      <h3>Common Space / Lounge Design Preferences</h3>
+      <p>Students vote on furniture style, layout, or mural designs for shared spaces like the cafeteria, library, or hallways.</p>
+      <span class="badge badge-who">All Students</span>
+      <span class="badge badge-method">Visual Poll / Mood Board Vote</span>
+      <span class="badge badge-freq">Per Renovation</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Visual Options:</strong> Present 3–4 mock-up images or design boards (not just text descriptions) — visual choices improve engagement and accuracy.</li>
+          <li><strong>In-Person Stations:</strong> Set up voting stations near the relevant space so students see context when voting.</li>
+          <li><strong>Digital Backup:</strong> Simultaneously run a QR-code-linked form for students who miss in-person voting.</li>
+          <li><strong>Plurality Wins</strong>; facilities team implements the winning design within any non-negotiable safety or cost constraints.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Naming</div>
+      <h3>Room / Building / Trophy Case Naming</h3>
+      <p>A gym, auditorium, or space is named after an honored individual or concept. Community input ensures meaningful, lasting identity.</p>
+      <span class="badge badge-who">Students + Staff + Alumni</span>
+      <span class="badge badge-method">Nomination + Referendum</span>
+      <span class="badge badge-freq">Per Occasion</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Nomination Period:</strong> 3–4 week open nomination with required written justification.</li>
+          <li><strong>Vetting:</strong> Committee verifies that nominees meet the school's values and policies (living vs. posthumous, service criteria).</li>
+          <li><strong>Public Display:</strong> Post finalists with their biographies for at least one week before voting.</li>
+          <li><strong>Final Vote:</strong> Schoolwide ballot; supermajority (60%) required for a name to pass; otherwise, top two go to a runoff.</li>
+          <li><strong>Board Approval:</strong> Formal board resolution required before any plaque or signage is installed.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 9. WELLBEING -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="wellbeing">
+    <span class="section-num">09 ——</span>
+    <h2>Student Wellbeing & Mental Health</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Program Design</div>
+      <h3>Mental Health & Wellness Program Preferences</h3>
+      <p>Students vote on what types of support programs, wellness days, or mental health resources they want the school to invest in.</p>
+      <span class="badge badge-who">All Students</span>
+      <span class="badge badge-method">Anonymous Survey + Vote</span>
+      <span class="badge badge-freq">Annual</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Fully Anonymous:</strong> No student ID attached to responses — this is essential for honest mental health input.</li>
+          <li><strong>Broad Menu:</strong> Present options like: peer support groups, dedicated advisory periods, wellness rooms, mindfulness programming, counselor drop-in hours, etc.</li>
+          <li><strong>Multi-Select Vote:</strong> Students select all options they'd find helpful (not just one), so data reflects breadth of need.</li>
+          <li><strong>Counselor-Led Review:</strong> School counselors review results and translate them into a prioritized action plan presented to administration.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Anti-Bullying</div>
+      <h3>Anti-Bullying Campaign / Pledge</h3>
+      <p>Students vote on anti-bullying initiatives, pledge campaigns, or school-wide behavior norms to promote a positive culture.</p>
+      <span class="badge badge-who">All Students</span>
+      <span class="badge badge-method">Assembly + Affirmation Vote</span>
+      <span class="badge badge-freq">Annual</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Campaign Options Developed by Students:</strong> Advisory or student council develops 2–3 campaign concepts.</li>
+          <li><strong>Grade-Level Presentations:</strong> Each class votes on their preferred campaign during advisory period.</li>
+          <li><strong>Aggregate School Vote:</strong> Grade results combined; winning campaign adopted schoolwide.</li>
+          <li><strong>Pledge Assembly:</strong> Whole-school affirmation event — not a vote, but a visible collective commitment moment that follows the democratic selection.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 10. COMMUNITY & EXTERNAL -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="community">
+    <span class="section-num">10 ——</span>
+    <h2>Community & External Engagement</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Service</div>
+      <h3>Community Service / Charity Partner Selection</h3>
+      <p>School chooses an annual charity or service project to support — students vote to increase ownership and sustained engagement.</p>
+      <span class="badge badge-who">All Students or Grade</span>
+      <span class="badge badge-method">Nomination + Ballot</span>
+      <span class="badge badge-freq">Annual</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Student-Led Research:</strong> Advisory classes each research and nominate one local charity; nominees must be registered non-profits.</li>
+          <li><strong>Showcase:</strong> Representatives from top 3–5 charities (or students who researched them) present at an assembly.</li>
+          <li><strong>Schoolwide Vote:</strong> All students vote for one; plurality wins. Winning charity is the school's annual partner.</li>
+          <li><strong>Commitment Clause:</strong> Student council commits to a minimum fundraising or volunteering target for the chosen charity.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Civics</div>
+      <h3>Mock Elections (Civic Education)</h3>
+      <p>Schools conduct simulated elections mirroring real local, state, or national elections to build civic literacy.</p>
+      <span class="badge badge-who">All Students</span>
+      <span class="badge badge-method">Full Electoral Simulation</span>
+      <span class="badge badge-freq">Per Real Election Cycle</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Use Real Ballots:</strong> Replicate actual ballot design and candidates to maximize educational fidelity.</li>
+          <li><strong>Registration Simulation:</strong> Require students to "register" in advance — simulates civic duty.</li>
+          <li><strong>Polling Stations:</strong> Set up physical booths with privacy screens; students receive an official-looking ballot.</li>
+          <li><strong>Neutral Facilitation:</strong> Teachers may not express candidate preferences. Use factual, balanced voter guides.</li>
+          <li><strong>Tabulation & Results:</strong> Official-style tabulation; present results alongside real results after actual election day. Analyze discrepancies as a class.</li>
+          <li><strong>Useful Platforms:</strong> Student Vote (Canada), iCivics, Kids Voting USA.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Environmental</div>
+      <h3>Sustainability / Green Initiatives</h3>
+      <p>Students vote on environmental programs the school should adopt — composting, solar, water refill stations, eco-week themes, etc.</p>
+      <span class="badge badge-who">All Students</span>
+      <span class="badge badge-method">Preference Survey + Approval Vote</span>
+      <span class="badge badge-freq">Annual / Per Initiative</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Green Team Proposes:</strong> Environmental club drafts 3–6 feasible proposals with cost estimates and impact data.</li>
+          <li><strong>Approval Voting:</strong> Students vote "approve" or "not approve" for each initiative independently (not forced to pick just one). All approved initiatives are ranked by approval percentage.</li>
+          <li><strong>Budget Filters:</strong> Administration funds top approved initiatives within the available budget.</li>
+          <li><strong>Progress Reports:</strong> Green team reports back to student body on implementation status each semester.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 11. GOVERNANCE -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="governance">
+    <span class="section-num">11 ——</span>
+    <h2>Governance & Constitutional Matters</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards two-col">
+
+    <div class="card">
+      <div class="card-tag">Foundational</div>
+      <h3>Student Government Constitution / Bylaw Amendments</h3>
+      <p>The most formal school voting process — changes to the governing rules of student government itself. Requires the highest procedural rigor.</p>
+      <span class="badge badge-who">Council + All Students (Ratification)</span>
+      <span class="badge badge-method">Parliamentary + Supermajority</span>
+      <span class="badge badge-freq">As Needed</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Written Proposal:</strong> Amendment submitted in writing, with article/section reference and rationale, at least 2 meetings before a vote.</li>
+          <li><strong>First Reading:</strong> Read aloud at one meeting; no vote. Questions and discussion only.</li>
+          <li><strong>Public Comment Period:</strong> Draft posted publicly for 1–2 weeks; written comments accepted.</li>
+          <li><strong>Second Reading + Vote:</strong> Full council vote; requires 2/3 supermajority of all council members (not just those present).</li>
+          <li><strong>Ratification Option:</strong> Some constitutions require the full student body to ratify major amendments by simple majority.</li>
+          <li><strong>Filing:</strong> Signed amendment filed with principal's office and appended to constitution.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Board Level</div>
+      <h3>School Board Elections</h3>
+      <p>Elected by the broader community, school board elections determine who governs the entire district. While students cannot typically vote, schools play a major civics education role here.</p>
+      <span class="badge badge-who">Community (Adults)</span>
+      <span class="badge badge-method">Official Governmental Election</span>
+      <span class="badge badge-freq">Every 2–4 Years</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Conducted by Local Election Authority:</strong> Not the school itself — the local government administers school board elections under state law.</li>
+          <li><strong>School's Role:</strong> Provide voter registration information to parents and staff; host forums; run parallel student mock elections.</li>
+          <li><strong>Student Engagement:</strong> Older students (16–17) in some jurisdictions may pre-register; invite board candidates to speak to civics classes.</li>
+          <li><strong>Transparency:</strong> Post board meeting agendas and minutes publicly to model open governance for students.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">PTA / Parent</div>
+      <h3>Parent-Teacher Association (PTA/PTO) Elections</h3>
+      <p>Parents and guardians elect PTA officers who govern family involvement, fundraising, and school advocacy.</p>
+      <span class="badge badge-who">PTA Members (Parents + Teachers)</span>
+      <span class="badge badge-method">Parliamentary / Secret Ballot</span>
+      <span class="badge badge-freq">Annual</span>
+      <div class="howto">
+        <div class="howto-title">How to Conduct It</div>
+        <ol>
+          <li><strong>Nominating Committee:</strong> A small committee solicits and vets nominees; presents slate to membership 2 weeks before election meeting.</li>
+          <li><strong>Nominations from the Floor:</strong> At the meeting, additional nominations may be accepted before voting begins.</li>
+          <li><strong>Voice Vote for Uncontested Races:</strong> If only one candidate per position, voice vote or acclamation suffices.</li>
+          <li><strong>Secret Written Ballot for Contested Races:</strong> Tellers collect, count, and announce results. Losing candidates receive vote totals privately if requested.</li>
+          <li><strong>Installation:</strong> New officers formally installed at the same or next meeting.</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- UNIVERSAL PRINCIPLES -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section-head" id="principles">
+    <span class="section-num">12 ——</span>
+    <h2>Universal Voting Principles</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p style="font-size:0.9rem;color:var(--muted);line-height:1.8;max-width:640px;margin-bottom:1.5rem;">Regardless of the topic, every school voting process should be grounded in the following democratic fundamentals:</p>
+
+  <div class="principles">
+    <div class="principle">
+      <h4>Informed Voters</h4>
+      <p>Voters must understand what they're deciding. Provide balanced, fact-based information before any vote — never just a bare ballot.</p>
+    </div>
+    <div class="principle">
+      <h4>Secrecy Where Stakes Are High</h4>
+      <p>Any vote where social pressure, popularity, or repercussion is possible must use a secret ballot. Protect voter dignity.</p>
+    </div>
+    <div class="principle">
+      <h4>Transparency in Results</h4>
+      <p>Publish vote tallies (not individual votes) publicly. Unexplained results breed distrust and cynicism.</p>
+    </div>
+    <div class="principle">
+      <h4>Accessible Voting</h4>
+      <p>Ensure every eligible voter can participate — provide digital and physical options, accommodate absences, and use multiple languages where needed.</p>
+    </div>
+    <div class="principle">
+      <h4>Clear Scope of Authority</h4>
+      <p>Always state clearly: is this vote binding, advisory, or ceremonial? False expectations of power damage civic trust permanently.</p>
+    </div>
+    <div class="principle">
+      <h4>Anti-Manipulation Safeguards</h4>
+      <p>Prevent ballot stuffing via ID verification, single-use links, or supervised paper ballots. Appoint neutral counters.</p>
+    </div>
+    <div class="principle">
+      <h4>Age-Appropriate Process</h4>
+      <p>Match process complexity to student age. Elementary school votes are simple and educative; high school votes can mirror real democratic procedures.</p>
+    </div>
+    <div class="principle">
+      <h4>Right of Appeal</h4>
+      <p>For consequential votes (especially elections), provide a documented appeal process for disputed results. Builds institutional legitimacy.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span>THE SCHOOL VOTING COMPENDIUM</span> · Comprehensive Reference · All Levels K–12 · Updated 2026
+</footer>
+
+</body>
+</html>
