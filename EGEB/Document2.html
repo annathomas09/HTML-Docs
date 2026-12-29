@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGEB — How a Board Actually Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1712; --ink-2:#221D17; --stone:#2E2820; --stone-line:#4A4130;
+    --parchment:#EDE3CE; --parchment-dim:#B9AC8E; --gold:#C79A44; --gold-bright:#DDB768;
+    --slate:#6C7D85; --oxblood:#8A3A3F; --sage:#7A8C6E; --maxw:900px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--ink); color:var(--parchment); font-family:'Source Serif 4', Georgia, serif; font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Fraunces', Georgia, serif; font-weight:600; color:var(--parchment); margin:0 0 .4em 0; letter-spacing:.01em;}
+  em{font-style:italic; color:var(--gold-bright);}
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  .hero{position:relative; padding:80px 0 60px; background:radial-gradient(ellipse at 20% -10%, rgba(199,154,68,.14), transparent 55%), var(--ink); border-bottom:1px solid var(--stone-line);}
+  .eyebrow{font-size:12px; color:var(--gold-bright); background:rgba(199,154,68,.12); border:1px solid rgba(199,154,68,.45); display:inline-block; padding:5px 12px; border-radius:2px; margin-bottom:24px;}
+  .hero h1{font-size:clamp(32px, 4.6vw, 48px); line-height:1.1; max-width:760px;}
+  .hero p.lede{max-width:600px; font-size:19px; color:var(--parchment-dim); margin-top:18px;}
+
+  .pill{display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:100px; white-space:nowrap;}
+  .pill-done{background:rgba(122,140,110,.16); color:#A9C09A; border:1px solid rgba(122,140,110,.55);}
+  .pill-gap{background:rgba(138,58,63,.16); color:#D89197; border:1px solid rgba(138,58,63,.65);}
+  .pill::before{content:"●"; font-size:8px;}
+
+  section{padding:56px 0;}
+  section.divider-top{border-top:1px solid var(--stone-line);}
+  .section-label{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:10px;}
+  h2.section-title{font-size:clamp(25px,3.2vw,33px); max-width:700px;}
+  .lead{font-size:19px; color:var(--parchment-dim); max-width:700px; margin-top:10px;}
+
+  .card{background:var(--stone); border:1px solid var(--stone-line); border-radius:6px; padding:24px 26px; margin:18px 0;}
+  .card h4{font-size:14px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.06em; color:var(--gold-bright); margin:0 0 8px;}
+  .card p{margin:0 0 10px; color:var(--parchment-dim);}
+  .card p:last-child{margin-bottom:0;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:720px){ .grid2{grid-template-columns:1fr;} }
+
+  .func-item{display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--stone-line);}
+  .func-item:last-child{border-bottom:none;}
+  .func-item .num{font-family:'Fraunces',serif; font-size:26px; font-weight:600; color:var(--gold-bright); flex:0 0 40px;}
+  .func-item h4{font-family:'Fraunces',serif; text-transform:none; letter-spacing:0; font-size:18px; color:var(--parchment); margin-bottom:4px;}
+  .func-item p{margin:0; color:var(--parchment-dim); font-size:15px;}
+
+  .phase-item{padding:20px 0; border-bottom:1px solid var(--stone-line);}
+  .phase-item:last-child{border-bottom:none;}
+  .phase-item .phase-tag{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--gold-bright); letter-spacing:.08em; text-transform:uppercase;}
+  .phase-item h4{font-size:19px; margin:6px 0 10px;}
+  .phase-item ul{margin:0; padding-left:20px; color:var(--parchment-dim); font-size:15px;}
+  .phase-item li{margin-bottom:4px;}
+  .phase-item .total{margin-top:10px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--parchment-dim);}
+
+  .step-row{display:flex; gap:20px; padding:18px 0; border-bottom:1px solid var(--stone-line);}
+  .step-row:last-child{border-bottom:none;}
+  .step-row .step-num{flex:0 0 28px; font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:14px; padding-top:2px;}
+  .step-row h4{font-size:17px; margin-bottom:4px;}
+  .step-row p{margin:0; color:var(--parchment-dim); font-size:15px;}
+
+  table.checklist{width:100%; border-collapse:collapse; margin:14px 0; font-size:15px;}
+  table.checklist th{text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-bright); border-bottom:1px solid var(--stone-line); padding:8px 10px 10px 0; font-weight:500;}
+  table.checklist td{padding:9px 10px 9px 0; border-bottom:1px solid var(--stone-line); color:var(--parchment-dim); vertical-align:top;}
+  table.checklist tr:last-child td{border-bottom:none;}
+  .cat-header td{padding-top:20px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); border-bottom:none;}
+
+  footer{border-top:1px solid var(--stone-line); padding:44px 0 54px; background:var(--ink-2);}
+  footer p{font-size:14px; color:var(--parchment-dim); margin:0;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow mono">Internal — For Founding Team Discussion</span>
+    <h1>EGEB — How a Board Actually Works</h1>
+    <p class="lede">Not a curriculum document. A first-principles map of what a board <em>is</em>, what it takes to run one, and — the useful part — exactly what's built versus what still needs to exist.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="section-label">First Principles</div>
+    <h2 class="section-title">What a board actually does</h2>
+    <p class="lead">A board isn't a school, and it isn't a government department. It's four functions, and almost everything else — research, IT, finance, HR — exists to support these.</p>
+    <div style="margin-top:16px;">
+      <div class="func-item"><div class="num">1</div><div><h4>Writes and owns the curriculum</h4><p>Decides what gets taught, at what depth, in what order — and keeps deciding, since a curriculum is never really finished.</p></div></div>
+      <div class="func-item"><div class="num">2</div><div><h4>Sets and administers examinations</h4><p>Writes the papers, secures them, marks them, standardizes the marking across thousands of scripts so a 78 means the same thing regardless of who graded it.</p></div></div>
+      <div class="func-item"><div class="num">3</div><div><h4>Affiliates and inspects schools</h4><p>Decides who's allowed to teach the curriculum and sit students for the exams, checks they still qualify, and can revoke that permission.</p></div></div>
+      <div class="func-item"><div class="num">4</div><div><h4>Issues and stands behind certificates</h4><p>The actual product. A university or employer trusts a EGEB certificate because EGEB's name is on it — that trust is the entire business.</p></div></div>
+    </div>
+  </section>
+
+  <section class="divider-top">
+    <div class="section-label">People</div>
+    <h2 class="section-title">How many people, roughly — by phase</h2>
+    <p class="lead">Real boards don't hire the full org chart on day one. Most of the examination workforce is seasonal and contracted, not full-time payroll — that's normal, not a shortcut.</p>
+
+    <div style="margin-top:20px;">
+      <div class="phase-item">
+        <div class="phase-tag">Phase 1 — Pilot (5–15 partner schools, Path B)</div>
+        <h4>Core team: roughly 20–30 people</h4>
+        <ul>
+          <li>Leadership: Director General, Chief Academic Officer</li>
+          <li>Curriculum: a small core team drafting across subject groups — full Subject Committees come later</li>
+          <li>Assessment: one Examinations Controller, contracted subject experts for paper-setting rather than in-house staff yet</li>
+          <li>Affiliation: 1–2 officers — enough for a handful of schools</li>
+          <li>Research: one lead, working through university partnerships rather than an in-house department</li>
+          <li>Operations: Registrar, Finance, HR, IT/Data, Communications — one each</li>
+          <li>Front-facing: a 2–3 person family and school helpdesk</li>
+        </ul>
+      </div>
+      <div class="phase-item">
+        <div class="phase-tag">Phase 2 — Scaling (50–150 schools, recognition-seeking)</div>
+        <h4>Core team grows into the hundreds; contracted network grows faster</h4>
+        <ul>
+          <li>Each subject group gets its own Subject Committee — 5–8 experts, mostly part-time or contracted, not full-time hires</li>
+          <li>Examinations grows into a real seasonal operation: paper-setters, moderators, and markers numbering in the hundreds during exam windows</li>
+          <li>Affiliation team scales with inspection volume</li>
+          <li>Research becomes a genuine function — first outcome cohorts are old enough to study</li>
+        </ul>
+      </div>
+      <div class="phase-item">
+        <div class="phase-tag">Phase 3 — Established (national/international recognition)</div>
+        <h4>This is what CISCE or a state board looks like today</h4>
+        <ul>
+          <li>Hundreds of core staff, thousands of contracted examiners at exam season, dozens of active subject committees</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="divider-top">
+    <div class="section-label">Research</div>
+    <h2 class="section-title">How research actually gets done</h2>
+    <div class="grid2" style="margin-top:16px;">
+      <div class="card"><h4>Curriculum Research</h4><p>Global best-practice review — this is what the board-comparison table and the UNESCO source material already are — plus pilot testing in partner schools and a teacher/student feedback loop feeding a 5–7 year major revision cycle, with smaller annual updates.</p></div>
+      <div class="card"><h4>Outcomes Research</h4><p>University placement rates, employer feedback, further-study success — genuinely useful data, but it only starts existing once the first cohort has graduated and moved on. This is a multi-year lag, not a launch-day deliverable.</p></div>
+      <div class="card"><h4>Partnerships Over In-House</h4><p>Most boards lean on university education departments and independent researchers rather than building 100% in-house research capacity from day one. Worth treating as a partnership question, not a headcount question, early on.</p></div>
+      <div class="card"><h4>Benchmarking</h4><p>Periodic comparison against IB, Cambridge, and PISA-style international data — mostly useful once EGEB has its own outcome numbers to compare, so a Phase 2+ activity.</p></div>
+    </div>
+  </section>
+
+  <section class="divider-top">
+    <div class="section-label">Curriculum</div>
+    <h2 class="section-title">How curriculum actually gets written</h2>
+    <p class="lead">The single largest remaining body of work. Five steps, and — importantly — it doesn't launch as fifty subjects at once.</p>
+    <div style="margin-top:16px;">
+      <div class="step-row"><div class="step-num">01</div><div><h4>Aims &amp; Framework</h4><p>The "why" before the "what" — already done. This is the Mission and the design pillars.</p></div></div>
+      <div class="step-row"><div class="step-num">02</div><div><h4>Subject Guides</h4><p>Per subject: a small committee of subject experts plus a curriculum-design and an assessment specialist write learning objectives by stage, the content list per year, grade descriptors, teacher guidance, and sample papers. This is the work that doesn't exist yet for any subject.</p></div></div>
+      <div class="step-row"><div class="step-num">03</div><div><h4>Pilot &amp; Review</h4><p>Test the draft in a small number of partner schools for a year or two; collect teacher and student feedback; revise before wide release.</p></div></div>
+      <div class="step-row"><div class="step-num">04</div><div><h4>Publish &amp; Train</h4><p>Formal release, plus teacher training and certification on how to actually deliver it — a syllabus document alone doesn't teach anyone.</p></div></div>
+      <div class="step-row"><div class="step-num">05</div><div><h4>Review Cycle</h4><p>Formal revision every 5–7 years; smaller updates annually.</p></div></div>
+    </div>
+    <p style="margin-top:18px; color:var(--parchment-dim);"><strong style="color:var(--parchment);">Realistically:</strong> launch with the core subjects first — English, Mathematics, the Sciences, the compulsory Humanities and Vocational tracks — and stagger the electives (Philosophy, Forensic Science, Fashion Design, and the rest) across subsequent years as committee capacity allows. Trying to write all fifty at once is how this stalls.</p>
+  </section>
+
+  <section class="divider-top">
+    <div class="section-label">Affiliation</div>
+    <h2 class="section-title">How affiliation actually works</h2>
+    <div style="margin-top:16px;">
+      <div class="step-row"><div class="step-num">01</div><div><h4>Application</h4><p>The school submits infrastructure details, staff qualifications, and financial statements, with a fee.</p></div></div>
+      <div class="step-row"><div class="step-num">02</div><div><h4>Document Review</h4><p>EGEB's affiliation team checks the paperwork against published criteria — infrastructure minimums, teacher-student ratios, qualification minimums, and now, the mandatory counsellor requirement.</p></div></div>
+      <div class="step-row"><div class="step-num">03</div><div><h4>Site Inspection</h4><p>A physical visit confirms what's on paper is actually true.</p></div></div>
+      <div class="step-row"><div class="step-num">04</div><div><h4>Provisional Affiliation</h4><p>Where nearly every new school starts — allowed to teach and enter students for exams, under closer monitoring for the first cohort.</p></div></div>
+      <div class="step-row"><div class="step-num">05</div><div><h4>Full Affiliation</h4><p>Granted once the provisional period shows real compliance.</p></div></div>
+      <div class="step-row"><div class="step-num">06</div><div><h4>Ongoing Monitoring</h4><p>Periodic re-inspection — every 3–5 years is typical — plus spot checks, with a defined de-affiliation process for schools that stop meeting standards.</p></div></div>
+    </div>
+  </section>
+
+  <section class="divider-top">
+    <div class="section-label">The Checklist</div>
+    <h2 class="section-title">What's built, and what isn't — by category</h2>
+    <p class="lead">This is the part to walk into the team meeting with.</p>
+
+    <table class="checklist">
+      <tr class="cat-header"><td colspan="2">Governance &amp; Legal</td></tr>
+      <tr><td><span class="pill pill-done">Done</span></td><td>Founding rationale, naming, Path A/B strategy, Legal Statutory Roadmap (registration → NOC → internal bodies → COBSE)</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>The actual Trust Deed / Society Memorandum &amp; Articles — the literal document filed with the Registrar</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Board of Governors Charter — composition, selection, term limits</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Conflict of Interest &amp; Ethics Policy</td></tr>
+
+      <tr class="cat-header"><td colspan="2">Academic / Curriculum</td></tr>
+      <tr><td><span class="pill pill-done">Done</span></td><td>Mission, curriculum philosophy, flexibility model, subject list, civic-education framework</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>The actual Subject Guides — all ~50 subjects, the single biggest remaining task</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Assessment Framework &amp; Grade Descriptors — how marks map to grades, moderation standard</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Academic Honesty / Malpractice Policy</td></tr>
+
+      <tr class="cat-header"><td colspan="2">Examinations Operations</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Examination Regulations, paper-setting &amp; security protocol, marking &amp; grading manual, results/certification procedure, Special Educational Needs access-arrangements policy — none of this exists yet</td></tr>
+
+      <tr class="cat-header"><td colspan="2">Affiliation</td></tr>
+      <tr><td><span class="pill pill-done">Done</span></td><td>High-level legal pathway to COBSE recognition</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Affiliation Criteria &amp; Handbook — the actual infrastructure and staffing minimums, including the counsellor mandate</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Inspection process &amp; scoring rubric, School Code of Conduct, re-affiliation / de-affiliation procedure</td></tr>
+
+      <tr class="cat-header"><td colspan="2">Research</td></tr>
+      <tr><td><span class="pill pill-done">Done</span></td><td>Initial global-board comparison research</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Formal research &amp; review-cycle policy, outcomes-tracking methodology</td></tr>
+
+      <tr class="cat-header"><td colspan="2">People / Organization</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Organizational chart, Subject Committee structure, examiner recruitment &amp; training process, HR policies — none formalized yet</td></tr>
+
+      <tr class="cat-header"><td colspan="2">Student &amp; Family-Facing</td></tr>
+      <tr><td><span class="pill pill-done">Done</span></td><td>Civic education / student-voice framework</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Student Handbook, Parent/Guardian Guide, Complaints &amp; Appeals Procedure</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td><strong style="color:var(--parchment);">Data Privacy &amp; Child Safeguarding Policy</strong> — worth prioritizing above the others on this list, given EGEB handles minors' data from day one</td></tr>
+
+      <tr class="cat-header"><td colspan="2">Technology &amp; Data</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Examination security policy, student information system policy</td></tr>
+
+      <tr class="cat-header"><td colspan="2">Financial</td></tr>
+      <tr><td><span class="pill pill-done">Done</span></td><td>Headquarters construction budget estimate</td></tr>
+      <tr><td><span class="pill pill-gap">Gap</span></td><td>Affiliation fee structure, scholarship / financial aid policy — the last one ties directly back to the equity mission</td></tr>
+    </table>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Internal roadmap — not for external circulation. Built to answer one question: what does it actually take to run a board, and how much of that does EGEB already have.</p>
+  </div>
+</footer>
+
+</body>
+</html>
