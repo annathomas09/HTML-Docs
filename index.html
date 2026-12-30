@@ -75,42 +75,101 @@
   .colophon code{
     background:var(--kiln-2); padding:2px 6px; border-radius:4px; color:var(--water-bright);
   }
+  nav{display:flex; flex-wrap:wrap; gap:8px 20px; margin:-28px 0 48px; font-size:14px;}
+  nav a{color:var(--marigold); text-underline-offset:4px;}
+  .section{scroll-margin-top:20px;}
+  .doclist .name{min-width:0;}
+  a:focus-visible{outline:2px solid var(--marigold); outline-offset:2px;}
+  @media (max-width:560px){ .wrap{padding-top:48px;} h1{font-size:42px;} }
 </style>
 </head>
 <body>
 <div class="wrap">
   <span class="eyebrow">HTML-Docs</span>
   <h1>The Society<span style="color:var(--slate-dim);">.</span></h1>
-  <p class="lede">Every planning document, live and rendered. Click a name below instead of reconstructing a link by hand — this page is the one address worth remembering: <code>annathomas09.github.io/HTML-Docs/</code></p>
+  <p class="lede">Every planning document, live and rendered. This is the one address worth remembering: <code>annathomas09.github.io/HTML-Docs/</code></p>
+  <nav aria-label="Sections"><a href="#silvaterra">Silvaterra</a><a href="#scriptorium">SCRIPTORIUM</a><a href="#munchies">A&amp;M Munchies</a><a href="#egeb">EGEB</a><a href="#tau">TAU</a><a href="#annonaria">Annonaria</a></nav>
 
-  <div class="section">
-    <div class="section-head"><h2>Residential Anchor</h2><span class="count">1 document</span></div>
+  <section class="section" id="silvaterra">
+    <div class="section-head"><h2>Silvaterra, the Residential Anchor</h2><span class="count">awaiting upload</span></div>
+    <div class="empty" id="ra" data-src="Residential%20Anchor/residential-anchor-master-plan.html">The master plan has not been uploaded yet.</div>
+  </section>
+
+  <section class="section" id="scriptorium">
+    <div class="section-head"><h2>SCRIPTORIUM</h2><span class="count">13 documents</span></div>
     <ul class="doclist">
-      <li><a href="Residential%20Anchor/residential-anchor-master-plan.html">
-        <span class="name">Master Plan — v4</span>
-        <span class="meta">maps · streets · ecology · subterranean <span class="go">→</span></span>
-      </a></li>
+      <li><a href="SCRIPTORIUM/Document1.html"><span class="name">Regulatory and compliance dossier</span><span class="meta">01</span></a></li>
+      <li><a href="SCRIPTORIUM/Document2.html"><span class="name">Architecture brief</span><span class="meta">02</span></a></li>
+      <li><a href="SCRIPTORIUM/Document3.html"><span class="name">Cost estimation and phased investment plan</span><span class="meta">03</span></a></li>
+      <li><a href="SCRIPTORIUM/Document4.html"><span class="name">Brand identity standards</span><span class="meta">04</span></a></li>
+      <li><a href="SCRIPTORIUM/Document5.html"><span class="name">Five-year business plan and financial model</span><span class="meta">05</span></a></li>
+      <li><a href="SCRIPTORIUM/Document6.html"><span class="name">Staff planning and hiring guide</span><span class="meta">06</span></a></li>
+      <li><a href="SCRIPTORIUM/Document7.html"><span class="name">Digital presence and organic growth strategy</span><span class="meta">07</span></a></li>
+      <li><a href="SCRIPTORIUM/Document8.html"><span class="name">Sourcing and procurement guide</span><span class="meta">08</span></a></li>
+      <li><a href="SCRIPTORIUM/Document9.html"><span class="name">Book collection framework</span><span class="meta">09</span></a></li>
+      <li><a href="SCRIPTORIUM/Document10.html"><span class="name">Landscape planning</span><span class="meta">10</span></a></li>
+      <li><a href="SCRIPTORIUM/Document11.html"><span class="name">Staff uniform and dress code</span><span class="meta">11</span></a></li>
+      <li><a href="SCRIPTORIUM/Document12.html"><span class="name">Visitor code of conduct and house rules</span><span class="meta">12</span></a></li>
+      <li><a href="SCRIPTORIUM/Document13.html"><span class="name">Safety and security</span><span class="meta">13</span></a></li>
     </ul>
-  </div>
+  </section>
 
-  <div class="section">
-    <div class="section-head"><h2>SCRIPTORIUM</h2><span class="count">not yet uploaded</span></div>
-    <div class="empty">Add a folder named <code>scriptorium</code> and this section fills in the same way.</div>
-  </div>
+  <section class="section" id="munchies">
+    <div class="section-head"><h2>A&amp;M Munchies</h2><span class="count">18 documents</span></div>
+    <ul class="doclist">
+      <li><a href="A%26M%20Munchies/Document0.html"><span class="name">Brand architecture and identity framework</span><span class="meta">00</span></a></li>
+      <li><a href="A%26M%20Munchies/Document1.html"><span class="name">Brand identity</span><span class="meta">01</span></a></li>
+      <li><a href="A%26M%20Munchies/Document2.html"><span class="name">Menu and F&amp;B concept</span><span class="meta">02</span></a></li>
+      <li><a href="A%26M%20Munchies/Document3.html"><span class="name">Architecture and site design</span><span class="meta">03</span></a></li>
+      <li><a href="A%26M%20Munchies/Document4.html"><span class="name">Staff uniform</span><span class="meta">04</span></a></li>
+      <li><a href="A%26M%20Munchies/Document5.html"><span class="name">Digital strategy and marketing</span><span class="meta">05</span></a></li>
+      <li><a href="A%26M%20Munchies/Document6.html"><span class="name">Customer experience and code of conduct</span><span class="meta">06</span></a></li>
+      <li><a href="A%26M%20Munchies/Document7.html"><span class="name">Sourcing and procurement</span><span class="meta">07</span></a></li>
+      <li><a href="A%26M%20Munchies/Document8.html"><span class="name">Staff planning</span><span class="meta">08</span></a></li>
+      <li><a href="A%26M%20Munchies/Document9.html"><span class="name">Regulatory and licensing compliance</span><span class="meta">09</span></a></li>
+      <li><a href="A%26M%20Munchies/Document10.html"><span class="name">Cost estimation</span><span class="meta">10</span></a></li>
+      <li><a href="A%26M%20Munchies/Document11.html"><span class="name">Business plan and revenue model</span><span class="meta">11</span></a></li>
+      <li><a href="A%26M%20Munchies/Document12.html"><span class="name">Kitchen and fire safety</span><span class="meta">12</span></a></li>
+      <li><a href="A%26M%20Munchies/Document13.html"><span class="name">Landscape</span><span class="meta">13</span></a></li>
+      <li><a href="A%26M%20Munchies/Document14.html"><span class="name">Water harvesting</span><span class="meta">14</span></a></li>
+      <li><a href="A%26M%20Munchies/Document15.html"><span class="name">Green energy</span><span class="meta">15</span></a></li>
+      <li><a href="A%26M%20Munchies/Document16.html"><span class="name">Indoor planting</span><span class="meta">16</span></a></li>
+      <li><a href="A%26M%20Munchies/Document17.html"><span class="name">Packaging code of conduct and materials</span><span class="meta">17</span></a></li>
+    </ul>
+  </section>
 
-  <div class="section">
-    <div class="section-head"><h2>A&amp;M Munchies</h2><span class="count">not yet uploaded</span></div>
-    <div class="empty">Add a folder named <code>am-munchies</code> and this section fills in the same way.</div>
-  </div>
+  <section class="section" id="egeb">
+    <div class="section-head"><h2>Equitas Global Education Board</h2><span class="count">2 documents</span></div>
+    <ul class="doclist">
+      <li><a href="EGEB/Document1.html"><span class="name">Mission and curriculum</span><span class="meta">01</span></a></li>
+      <li><a href="EGEB/Document2.html"><span class="name">How a board actually works</span><span class="meta">02</span></a></li>
+    </ul>
+  </section>
 
-  <div class="section">
-    <div class="section-head"><h2>TAU &amp; EGEB</h2><span class="count">not yet uploaded</span></div>
-    <div class="empty">Add a folder named <code>tau-egeb</code> and this section fills in the same way.</div>
-  </div>
+  <section class="section" id="tau">
+    <div class="section-head"><h2>Thomas Aldernmere University</h2><span class="count">1 document</span></div>
+    <ul class="doclist">
+      <li><a href="TAU/school-voting-guide.html"><span class="name">The complete school voting guide</span></a></li>
+    </ul>
+  </section>
+
+  <section class="section" id="annonaria">
+    <div class="section-head"><h2>Annonaria</h2><span class="count">no documents yet</span></div>
+    <div class="empty">Documents will be listed here once written.</div>
+  </section>
 
   <div class="colophon">
-    To add a new document: upload the file into a lowercase, hyphenated folder (e.g. <code>scriptorium/landscape.html</code>, never spaces or capitals), then add one <code>&lt;li&gt;</code> block to the matching section above, copying the pattern already used for Residential Anchor. Re-upload this file to the repo root to publish the update.
+    To update a document, upload the new file into the same folder with the same file name. It replaces the old one and the link stays the same. A brand-new document also needs one <code>&lt;li&gt;</code> line in its section here.
   </div>
 </div>
+<script>
+  // Turns the Silvaterra note into a link once the file exists.
+  const ra = document.getElementById('ra');
+  fetch(ra.dataset.src, {method:'HEAD', cache:'no-store'}).then(r => {
+    if (!r.ok) return;
+    ra.closest('section').querySelector('.count').textContent = '1 document';
+    ra.outerHTML = '<ul class="doclist"><li><a href="' + ra.dataset.src + '"><span class="name">Master plan</span></a></li></ul>';
+  }).catch(() => {});
+</script>
 </body>
 </html>
